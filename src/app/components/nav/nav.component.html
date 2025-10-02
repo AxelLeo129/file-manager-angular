@@ -1,0 +1,49 @@
+<header class="header bg-green-600 flex flex-row justify-between p-2 items-center">
+  <div class="logo">
+    <a routerLink="/">
+      <img class="w-[5rem]" src="../assets/img/logos/CCN-logo-blanco.png" alt="">
+    </a>
+  </div>
+  <nav class="text-white flex gap-2">
+    <!-- Selector de idioma -->
+    <div class="idioma-items flex flex-col text-white font-bold items-center justify-center mr-2">
+      <button class="italic bg-green-600 text-white rounded-full" [class.opacity-50]="translate.currentLang !== 'es'"
+        (click)="cambiarIdiomaManual('es')">
+        Español
+      </button>
+      <button class="italic bg-green-600 text-white rounded-full" [class.opacity-50]="translate.currentLang !== 'en'"
+        (click)="cambiarIdiomaManual('en')">
+        English
+      </button>
+    </div>
+
+    <!-- Menú desplegable de login -->
+    <ul class="flex flex-row gap-5 items-center md:mr-5">
+      <li class="relative">
+        <button (click)="isMenuOpen = !isMenuOpen"
+          class="flex items-center gap-2 text-2xl font-poppins font-bold focus:outline-none">
+          <fa-icon class="text-3xl" [icon]="faCircleUser"></fa-icon>
+          {{ 'nav.login' | translate }}
+          <svg class="w-4 h-4 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+
+        @if(isMenuOpen) {<ul class="absolute right-0 mt-2 bg-green-600 rounded-lg shadow-lg z-10">
+          <li>
+            <a routerLink="/admin-login" class="block px-4 py-2 hover:bg-secondary text-white"
+              (click)="isMenuOpen = false">
+              {{ 'nav.login_admin' | translate }}
+            </a>
+          </li>
+          <li>
+            <a routerLink="/login" class="block px-4 py-2 hover:bg-secondary text-white"
+              (click)="isMenuOpen = false">
+              {{ 'nav.login_user' | translate }}
+            </a>
+          </li>
+        </ul>}
+      </li>
+    </ul>
+  </nav>
+</header>

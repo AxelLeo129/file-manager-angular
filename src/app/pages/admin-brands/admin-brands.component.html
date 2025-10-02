@@ -1,0 +1,185 @@
+@if(isLoading) {
+<app-loader></app-loader>
+}
+<app-admin-nav></app-admin-nav>
+
+<section class="p-4 space-y-4">
+
+  <div class="flex justify-between items-center">
+    <h1 class="text-3xl font-bold font-poppins">{{ 'admin.brands.title' | translate }}</h1>
+    <button class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded shadow"
+      (click)="openNew()">
+      {{ 'admin.brands.new' | translate }}
+    </button>
+  </div>
+
+  <app-shared-modal [visible]="imageModalVisible" [title]="imageModalTitle" (close)="imageModalVisible = false">
+    <div class="w-full flex justify-center items-center min-h-[40vh] relative">
+      <!-- Loader mientras carga -->
+      <div *ngIf="imageLoading"
+        class="absolute inset-0 flex justify-center items-center bg-gray-100 rounded border shadow">
+        <div class="w-12 h-12 border-4 border-green-600 border-t-transparent rounded-full animate-spin"></div>
+      </div>
+
+      <!-- Imagen con lazy load -->
+      <img [src]="imageModalUrl" alt="Vista previa" loading="lazy"
+        class="w-full h-auto max-h-[40vh] object-contain rounded border shadow transition-opacity duration-300"
+        [class.opacity-0]="imageLoading" (load)="imageLoading = false" />
+    </div>
+  </app-shared-modal>
+
+  <app-shared-modal [visible]="showModal" [title]="modalTitle" (close)="showModal = false">
+    <form [formGroup]="form" (ngSubmit)="save()" class="space-y-4" enctype="multipart/form-data">
+      <div>
+        <label class="font-semibold block">{{ 'admin.brands.modal.name' | translate }}</label>
+        <input type="text" class="w-full border px-4 py-2 rounded" formControlName="name" />
+        <div class="text-red-500 text-sm" *ngIf="form.get('name')?.invalid && form.get('name')?.touched">
+          {{ 'admin.users.required' | translate }}
+        </div>
+      </div>
+
+      <div
+        class="bg-yellow-100 border border-yellow-300 text-yellow-800 px-4 py-3 rounded mb-4 text-sm flex items-center gap-2">
+        <fa-icon [icon]="faExclamationTriangle"></fa-icon>
+        {{ 'admin.brands.modal.imageSizeWarning' | translate }}
+      </div>
+
+      <!-- Logo -->
+      <div class="flex items-center gap-4 mb-4">
+        <div class="w-2/3">
+          <label class="font-semibold block mb-1">{{ 'admin.brands.modal.logoUrl' | translate }}</label>
+          <label
+            class="cursor-pointer border-2 border-dashed border-gray-300 bg-gray-50 hover:bg-gray-100 px-4 py-6 rounded flex items-center justify-center text-sm text-gray-500 w-full text-center">
+            <fa-icon [icon]="faUpload" class="mr-2"></fa-icon> {{ 'admin.brands.modal.selectFile' | translate }}
+            <input #fileInputLogo type="file" accept="image/*" class="hidden"
+              (change)="onFileChange($event, 'logoUrl', fileInputLogo)" />
+          </label>
+          <div class="text-red-500 text-sm" *ngIf="form.get('logoUrl')?.invalid && form.get('logoUrl')?.touched">
+            {{ 'admin.users.required' | translate }}
+          </div>
+        </div>
+        <div *ngIf="logoPreviewUrl" class="relative w-24 h-24 rounded border overflow-hidden group">
+          <img [src]="logoPreviewUrl" class="object-contain w-full h-full transition-opacity duration-300"
+            [class.opacity-0]="logoImageLoading" (load)="logoImageLoading = false" />
+
+          <div *ngIf="logoImageLoading" class="absolute inset-0 flex justify-center items-center bg-gray-100">
+            <div class="w-6 h-6 border-4 border-green-600 border-t-transparent rounded-full animate-spin"></div>
+          </div>
+
+          <!-- Overlay de eliminación -->
+          <div
+            class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer"
+            (click)="logoPreviewUrl = null; form.get('logoUrl')?.reset()">
+            <fa-icon [icon]="faTrash" class="text-white text-lg"></fa-icon>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cover / Ícono -->
+      <div class="flex items-center gap-4 mb-4">
+        <div class="w-2/3">
+          <label class="font-semibold block mb-1">{{ 'admin.brands.modal.previewUrl' | translate }}</label>
+          <label
+            class="cursor-pointer border-2 border-dashed border-gray-300 bg-gray-50 hover:bg-gray-100 px-4 py-6 rounded flex items-center justify-center text-sm text-gray-500 w-full text-center">
+            <fa-icon [icon]="faUpload" class="mr-2"></fa-icon> {{ 'admin.brands.modal.selectFile' | translate }}
+            <input #fileInputCover type="file" class="hidden" accept="image/*"
+              (change)="onFileChange($event, 'coverUrl', fileInputCover)" />
+          </label>
+          <div class="text-red-500 text-sm" *ngIf="form.get('coverUrl')?.invalid && form.get('coverUrl')?.touched">
+            {{ 'admin.users.required' | translate }}
+          </div>
+        </div>
+
+        <div *ngIf="coverPreviewUrl" class="relative w-24 h-24 rounded border overflow-hidden group">
+          <img [src]="coverPreviewUrl" class="object-contain w-full h-full transition-opacity duration-300"
+            [class.opacity-0]="coverImageLoading" (load)="coverImageLoading = false" />
+
+          <div *ngIf="coverImageLoading" class="absolute inset-0 flex justify-center items-center bg-gray-100">
+            <div class="w-6 h-6 border-4 border-green-600 border-t-transparent rounded-full animate-spin"></div>
+          </div>
+
+          <div
+            class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer"
+            (click)="coverPreviewUrl = null; form.get('coverUrl')?.reset()">
+            <fa-icon [icon]="faTrash" class="text-white text-lg"></fa-icon>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label class="font-semibold block">{{ 'admin.brands.modal.countryIds' | translate }}</label>
+        <ng-select [items]="countries" bindLabel="name" bindValue="id" formControlName="countryIds" [multiple]="true"
+          [placeholder]="'admin.brands.modal.countryIds' | translate" [searchable]="true">
+        </ng-select>
+        <div class="text-red-500 text-sm mt-1"
+          *ngIf="form.get('countryIds')?.invalid && form.get('countryIds')?.touched">
+          {{ 'admin.users.required' | translate }}
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <button type="button" class="bg-gray-300 text-black rounded px-4 py-2" (click)="showModal = false;">
+          {{ 'admin.brands.modal.cancel' | translate }}
+        </button>
+        <button type="submit" [disabled]="isLoading || form.invalid"
+          class="bg-green-600 text-white rounded px-4 py-2 hover:bg-green-700 disabled:opacity-30">
+          {{ isLoading ? ('admin.brands.modal.saving' | translate) : ('admin.brands.modal.save' | translate) }}
+        </button>
+      </div>
+    </form>
+  </app-shared-modal>
+
+  <div>
+    <input type="text" [(ngModel)]="filtro" (ngModelChange)="searchBrands()"
+      [placeholder]="'admin.brands.searchPlaceholder' | translate"
+      class="w-full md:w-1/3 border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
+  </div>
+
+  <div class="space-y-4 m-1">
+    @for(brand of brands; track brand) {
+    <div class="bg-gray-100 p-4 rounded shadow flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+      <!-- Nombre -->
+      <div (click)="goToBrandCountries(brand.id)" class="flex-1 text-lg font-semibold text-black cursor-pointer">
+        {{ brand.name }}
+      </div>
+
+      <!-- Botones: Logo y Portada -->
+      <div class="flex gap-2">
+        <button (click)="showImage('Logo', brand.logoUrl)"
+          class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+          Logo
+        </button>
+        <button (click)="showImage(translatedCoverLabel, brand.coverUrl)"
+          class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+          Portada
+        </button>
+      </div>
+
+      <!-- Acciones -->
+      <div class="flex gap-2 text-xl">
+        <button class="text-green-600 hover:text-green-800" (click)="editBrand(brand)">
+          <fa-icon [icon]="faPencil"></fa-icon>
+        </button>
+        <button class="text-red-600 hover:text-red-800" (click)="deleteBrand(brand)">
+          <fa-icon [icon]="faTrash"></fa-icon>
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+  <div *ngIf="!brands.length && !isLoading" class="text-center text-gray-500 py-8">
+    <fa-icon [icon]="faExclamationTriangle" class="text-4xl mb-2 text-yellow-400"></fa-icon>
+    <p class="text-lg">{{ 'admin.brands.noData' | translate }}</p>
+  </div>
+  <div class="flex justify-start mt-4">
+    @for(page of totalPages; track page) {
+    <button class="px-3 py-1 mx-1 border rounded hover:bg-green-600 hover:text-white"
+      [ngClass]="{ 'bg-green-600 text-white': currentPage === page }" (click)="changePage(page)">
+      {{ page }}
+    </button>
+    }
+  </div>
+
+
+</section>

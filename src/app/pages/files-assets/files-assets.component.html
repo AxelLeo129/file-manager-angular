@@ -1,0 +1,48 @@
+<app-header></app-header>
+@if(isLoading || isLoading1) {
+  <app-loader></app-loader>
+}
+
+<div class="container mx-auto p-4">
+  <div class="flex flex-col lg:flex-row lg:items-stretch lg:justify-center gap-4">
+
+    <div class="grid grid-cols-2 gap-4 lg:grid-cols-3 lg:justify-center lg:w-full lg:mt-4">
+      <div class="relative group w-full mx-auto" style="max-width: 15rem;">
+        <div class="h-40 flex flex-col items-center justify-center rounded-lg p-4">
+          <fa-icon [icon]="faFolderOpen" class="text-5xl text-green-600"></fa-icon>
+          <h1 class="text-2xl text-gray-500 font-semibold font-poppins">{{ folderName }}</h1>
+        </div>
+      </div>
+      @for(subfolder of subfolders; track subfolder) {
+      <div class="relative group cursor-pointer w-full mx-auto" style="max-width: 15rem;" (click)="goToSubfolder(subfolder.id)">
+        <div class="h-40 flex flex-col items-center justify-center bg-blue-100 rounded-lg shadow-md p-4">
+          <fa-icon [icon]="faFolderOpen" class="text-5xl text-blue-600"></fa-icon>
+          <span class="mt-2 text-blue-800 text-center font-semibold break-words px-2">{{ subfolder.name }}</span>
+        </div>
+        <div
+          class="absolute inset-0 flex items-center justify-center bg-blue-600 bg-opacity-0 group-hover:bg-opacity-30 transition rounded-lg">
+        </div>
+      </div>
+      }
+
+      @for(asset of assets; track asset) {
+        <div class="relative group cursor-pointer w-full mx-auto" style="max-width: 15rem;" (click)="downloadAsset(asset.id, asset.fileName)">
+          @if(isImage(asset.fileName)) {
+          <img [src]="apiUrl + asset.assetUrl" [alt]="asset.fileName" class="h-40 w-full object-cover rounded-lg shadow-md" loading="lazy">
+          } @else {
+            <div class="h-40 flex flex-col items-center justify-center bg-gray-100 rounded-lg shadow-md p-4">
+              <fa-icon [icon]="faFileAlt" class="text-5xl text-gray-600"></fa-icon>
+              <span class="mt-2 text-gray-800 text-center text-sm font-semibold break-words px-2">{{ asset.fileName }}</span>
+            </div>
+          }
+          <div
+            class="absolute inset-0 flex items-center justify-center bg-gray-700 bg-opacity-0 group-hover:bg-opacity-50 transition rounded-lg">
+            <fa-icon [icon]="faDownload"
+              class="text-5xl text-white opacity-0 group-hover:opacity-100 transition"></fa-icon>
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,89 @@
+<app-nav></app-nav>
+@if(isLoading) { <app-loader></app-loader> }
+<app-shared-modal [visible]="showModal" [title]="'login.recovery-title' | translate" (close)="showModal = false">
+  <form [formGroup]="recoverForm" (ngSubmit)="recorverPassword()" class="flex flex-col gap-2 w-[90%] max-w-md items-center">
+    <p>{{ 'login.recovery-description' | translate}}</p>
+    <div class="w-full flex flex-col">
+      <label for="user" class="font-bold">{{ 'login.email' | translate }}</label>
+      <input formControlName="email" class="input bg-gray-200 rounded-full px-4 py-1 mt-2" type="text" id="user" [class.border-red-500]="recoverForm.get('email')?.invalid && recoverForm.get('email')?.touched">
+        @if(recoverForm.get('email')?.hasError('required') && recoverForm.get('email')?.touched){
+        <span class="text-red-500 text-sm">
+          {{ 'login.errors.email_required' | translate }}
+        </span>
+        }
+        @if(recoverForm.get('email')?.hasError('pattern') && recoverForm.get('email')?.touched) {
+        <span class="text-red-500 text-sm">
+          {{ 'login.errors.email_invalid' | translate }}
+        </span>
+        }
+    </div>
+
+    <div class="flex justify-end gap-2">
+      <button type="button" class="bg-gray-300 px-4 py-2 rounded" (click)="showModal = false">
+        {{ 'admin.assets.modal.cancel' | translate }}
+      </button>
+      <button type="submit" [disabled]="recoverForm.invalid || isLoading" class="bg-green-600 text-white px-4 py-2 rounded disabled:bg-green-400">
+        {{ isLoading ? ('login.recovery-botton-sending' | translate) : ('login.recovery-botton' | translate) }}
+      </button>
+    </div>
+  </form>
+</app-shared-modal>
+<div class="content flex flex-col items-center p-5 text-center">
+  <!-- Sección izquierda: logo y texto -->
+  <div class="flex flex-col groupCCN p-5 gap-4 items-center">
+    <div class="flex logo justify-center">
+      <img class="w-32" src="../assets/img/logos/logo-verde-CCN.png" alt="Grupo CCN">
+    </div>
+    <h1 class="font-poppins font-bold text-4xl">
+      {{ 'login.title' | translate }}
+    </h1>
+    <p class="text-center max-w-xl text-gray-700">
+      {{ 'login.description' | translate }}
+    </p>
+  </div>
+
+  <!-- Sección derecha: formulario -->
+  <div class="flex justify-center items-start w-full max-w-md mt-6">
+    <form class="flex flex-col gap-6 w-full items-center" [formGroup]="form" (ngSubmit)="login()">
+      <div class="w-full flex flex-col text-left">
+        <label for="user" class="font-bold">{{ 'login.email' | translate }}</label>
+        <input formControlName="email" type="text" id="user"
+          class="bg-gray-200 rounded-full px-4 py-2 mt-2"
+          [class.border-red-500]="form.get('email')?.invalid && form.get('email')?.touched">
+
+        @if(form.get('email')?.hasError('required') && form.get('email')?.touched) {
+        <span class="text-red-500 text-sm">
+          {{ 'login.errors.email_required' | translate }}
+        </span>
+        }
+        @if(form.get('email')?.hasError('pattern') && form.get('email')?.touched) {
+        <span class="text-red-500 text-sm">
+          {{ 'login.errors.email_invalid' | translate }}
+        </span>
+        }
+      </div>
+
+      <div class="w-full flex flex-col text-left">
+        <label for="password" class="font-bold">{{ 'login.password' | translate }}</label>
+        <input formControlName="password" type="password" id="password"
+          class="bg-gray-200 rounded-full px-4 py-2 mt-2"
+          [class.border-red-500]="form.get('password')?.invalid && form.get('password')?.touched">
+
+        @if(form.get('password')?.hasError('required') && form.get('password')?.touched) {
+        <span class="text-red-500 text-sm">
+          {{ 'login.errors.password_required' | translate }}
+        </span>
+        }
+      </div>
+
+      <button [disabled]="form.invalid" type="submit"
+        class="w-32 font-poppins font-bold bg-gray-200 disabled:bg-gray-100 text-black disabled:text-gray-400 px-4 py-2 rounded-full">
+        {{ 'login.submit' | translate }}
+      </button>
+
+      <a class="text-center underline text-sm cursor-pointer" (click)="showModal = true;">
+        {{ 'login.recovery-password' | translate }}
+      </a>
+    </form>
+  </div>
+</div>

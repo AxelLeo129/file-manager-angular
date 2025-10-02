@@ -1,0 +1,11 @@
+@if(visible) {
+  <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-xl shadow-lg w-full max-w-lg p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+      <div class="flex justify-between items-center">
+        <h2 class="text-xl font-bold">{{ title }}</h2>
+        <button class="text-gray-500 hover:text-red-500" (click)="onClose()">✕</button>
+      </div>
+      <ng-content></ng-content>
+    </div>
+  </div>
+}

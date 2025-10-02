@@ -1,0 +1,32 @@
+<header class="header bg-green-600 flex flex-row justify-between p-2 items-center">
+  <!-- Icono de regresar al lado izquierdo -->
+  <div class="flex items-center gap-4 ml-5">
+    @if(isNotInAdmin) {
+      <a (click)="goBack()">
+        <fa-icon class="cursor-pointer md:text-4xl text-2xl text-white" [icon]="faChevronLeft"></fa-icon>
+      </a>
+    }
+    <div class="logo">
+      <a routerLink="/admin">
+        <img class="w-[5rem]" src="../assets/img/logos/CCN-logo-blanco.png" alt="">
+      </a>
+    </div>
+  </div>
+
+  <!-- Opciones de idioma y logout -->
+  <nav class="text-white flex items-center gap-5 mr-5">
+    <div class="idioma-items flex flex-col text-white font-bold items-center justify-center">
+      <button class="italic bg-green-600 text-white rounded-full" [class.opacity-50]="translate.currentLang !== 'es'"
+        (click)="cambiarIdiomaManual('es')">
+        Español
+      </button>
+      <button class="italic bg-green-600 text-white rounded-full" [class.opacity-50]="translate.currentLang !== 'en'"
+        (click)="cambiarIdiomaManual('en')">
+        English
+      </button>
+    </div>
+    <button (click)="logout()" class="text-white">
+      <fa-icon class="md:text-4xl text-2xl" [icon]="faSignOutAlt"></fa-icon>
+    </button>
+  </nav>
+</header>

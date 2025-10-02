@@ -1,0 +1,27 @@
+<app-nav />
+
+<!-- <div class="w-fullh-[calc(100vh-64px)] flex items-center justify-center">
+  <video class="max-w-[80%] max-h-[80%] object-contain" autoplay muted loop playsinline>
+    <source [src]="videoUrl" type="video/mp4" />
+  </video>
+</div> -->
+
+<div class="content overflow-hidden mt-3">
+  <div class="flex flex-row" [ngStyle]="{ 'transform': 'translateX(-' + currentIndex * 100 + 'vw)', 'transition': 'transform 2s ease-in-out' }">
+
+    <div *ngFor="let section of sections; let i = index"
+         class="relative w-screen h-[80vh] flex-shrink-0">
+
+      <img [src]="section.src"
+           class="absolute inset-0 w-full h-full object-cover" />
+
+      <div class="absolute inset-0 pointer-events-none bg-black"
+           [ngStyle]="{
+             'opacity': getOverlayOpacity(i),
+             'transition': 'opacity 2s ease-in-out'
+           }">
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+/* Estilo general para inputs */
+input[type="text"] {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus {
+  border-color: #38a169;
+  /* Verde */
+  box-shadow: 0 0 0 3px rgba(56, 161, 105, 0.3);
+  outline: none;
+}
+
+/* Lista de sugerencias (autocomplete) */
+ul {
+  background-color: #fff;
+  max-height: 200px;
+  overflow-y: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  position: absolute;
+  width: 100%;
+}
+
+li {
+  transition: background-color 0.2s ease;
+}
+
+li:hover {
+  background-color: #e2e8f0;
+  /* Gris claro al pasar el mouse */
+}
+
+/* Para evitar que los inputs de autocomplete se encimen con otros elementos */
+div.relative {
+  position: relative;
+}

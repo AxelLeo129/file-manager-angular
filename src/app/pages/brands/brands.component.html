@@ -1,0 +1,22 @@
+@if(isLoading) {
+  <app-loader />
+}
+
+<app-header/>
+
+<div class="flex flex-col items-center p-4 mt-6">
+  <h2 class="text-green-700 font-bold text-3xl mb-6">{{ 'user.brands.title' | translate }}</h2>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+
+    <!-- Toña -->
+    @for(brand of brands; track brand) {
+      <div class="flex flex-col items-center group cursor-pointer" (click)="onBrandClick(brand)">
+        <div class="relative w-32 h-48 overflow-visible">
+          <img [src]="apiUrl + brand.coverUrl" [alt]="brand.name" class="absolute inset-0 w-full h-full object-cover rounded-lg" loading="lazy">
+        </div>
+        <p class="mt-2 text-gray-700 font-medium">{{ brand.brandName }}</p>
+      </div>
+    }
+  </div>
+</div>

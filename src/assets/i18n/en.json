@@ -1,0 +1,270 @@
+{
+  "nav": {
+    "login": "Login",
+    "login_admin": "Admin",
+    "login_user": "User"
+  },
+  "general": {
+    "warning": "Warning",
+    "error": "Error",
+    "success": "Success",
+    "confirmTitle": "Are you sure you want to perform this action?",
+    "createSuccess": "Creation successful",
+    "updateSuccess": "Update successful",
+    "yes": "Yes",
+    "cancel": "Cancel"
+  },
+  "roles": {
+    "user": "User",
+    "admin": "Admin"
+  },
+  "login": {
+    "title": "Login",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign In",
+    "description": "System for managing and downloading media files from various brands securely.",
+    "recovery-password": "Forgot yout password?",
+    "recovery-description": "Enter your email address and we'll send you a recovery link.",
+    "recovery-title": "Recovery password",
+    "recovery-botton": "Send",
+    "recovery-botton-sending": "Sending",
+    "errors": {
+      "email_required": "Email is required",
+      "email_invalid": "Invalid email format",
+      "password_required": "Password is required",
+      "error_title": "Login Error",
+      "email_not_found": "Email not found",
+      "invalid_password": "Invalid password",
+      "deactivated_account": "Your account is deactivated, please contact support.",
+      "generic_error": "The credentials entered are incorrect."
+    }
+  },
+  "resetPassword": {
+    "title": "Reset password",
+    "password": "New password",
+    "confirmPassword": "Confirm new password",
+    "submit": "Update",
+    "alert_title": "Password Recovery",
+    "alert_text": "An email has been sent with a link to reset your password.",
+    "alert_title2": "Password Updated",
+    "alert_text2": "You can now log in with your new password.",
+    "errors": {
+      "password_required": "New password is required",
+      "password_minlength": "Password must be at least 6 characters",
+      "confirm_password_required": "Confirm password is required",
+      "password_mismatch": "Passwords do not match"
+    }
+  },
+  "admin": {
+    "assets": {
+      "title": "Assets",
+      "new": "Upload asset",
+      "actions": {
+        "edit": "Edit"
+      },
+      "edit": "Edit file",
+      "modal": {
+        "file": "File",
+        "selectFile": "Select file",
+        "remove": "Remove file",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saving": "Saving..."
+      },
+      "deleteConfirmTitle": "Are you sure?",
+      "deleteConfirmText": "Do you want to delete the asset '{{name}}'?",
+      "deleteConfirmYes": "Yes, delete",
+      "deleteConfirmNo": "Cancel",
+      "table": {
+        "id": "ID",
+        "fileName": "File name",
+        "folder": "Folder",
+        "brand": "Brand",
+        "uploadedAt": "Uploaded on",
+        "actions": "Actions"
+      }
+    },
+    "folders": {
+      "noData": "No folders or media files available in this view.",
+      "title": "Folders",
+      "title1": " and Media Files",
+      "new": "New folder",
+      "edit": "Edit folder",
+      "deleteConfirmTitle": "Are you sure?",
+      "deleteConfirmText": "Do you want to delete the folder {{name}}?",
+      "deleteConfirmYes": "Yes, delete",
+      "deleteConfirmNo": "Cancel",
+      "actions": {
+        "edit": "Editar",
+        "delete": "Eliminar"
+      },
+      "modal": {
+        "name": "Folder name",
+        "brand": "Associated brand",
+        "selectBrand": "Select a brand",
+        "nameRequired": "Name is required",
+        "brandRequired": "Brand is required",
+        "replicateInAll": "Replicate structure in all selected countries",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saving": "Saving..."
+      },
+      "deleteWarningSubfolders": "⚠️ This action will also delete all subfolders and files related to this folder.",
+      "confirmDeleteLabel": "I understand that this action will delete associated subfolders and files.",
+      "mustConfirmDelete": "You must confirm that you understand the consequences before deleting.",
+      "table": {
+        "id": "ID",
+        "name": "Name",
+        "brand": "Brand",
+        "actions": "Actions"
+      }
+    },
+    "users": {
+      "title": "Users",
+      "new": "New user",
+      "edit": "Edit user",
+      "filterCountry": "Select a country",
+      "clearCountryFilter": "Clear filter",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "searchPlaceholder": "Search user...",
+      "createSuccessTitle": "User created successfully",
+      "required": "This field is required.",
+      "invalidEmail": "Invalid email address.",
+      "adminCreationWarningTitle": "Restricted Creation",
+      "adminCreationWarningText": "If you wish to create a user with the Administrator role, please contact the CCN Group Technical Support team. This type of user can only be created using a Microsoft ID.",
+      "createSuccessText": "The user was created and a temporary password was generated. Please share it securely.",
+      "modal": {
+        "firstName": "First name",
+        "lastName": "Last name",
+        "email": "Email",
+        "role": "Role",
+        "countries": "Countries",
+        "isExternal": "Is external?",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saving": "Saving..."
+      },
+      "table": {
+        "name": "Full name",
+        "email": "Email",
+        "actions": "Actions"
+      },
+      "errors": {
+        "email_exists": "A user with this email already exists.",
+        "role": "The 'User' role is not configured in the system.",
+        "generic_error": "An error occurred while creating the user. Please try again.",
+        "pagination_params": "Pagination parameters are not valid.",
+        "generic_list_error": "An error occurred while fetching users. Please try again.",
+        "invalid_id": "Invalid user ID.",
+        "not_found": "User not found.",
+        "update_error": "An error occurred while updating the user. Please try again.",
+        "delete_error": "An error occurred while deleting the user. Please try again.",
+        "email_required": "Email is required",
+        "email_not_found": "Email not found",
+        "email_send_error": "An error occurred while sending the email.",
+        "token": "Invalid or expired token",
+        "reset_password_error": "An unexpected error occurred while resetting the password."
+      },
+      "deleteConfirmTitle": "Are you sure?",
+      "deleteConfirmText": "Do you want to delete user {{name}}?",
+      "deleteConfirmYes": "Yes, delete",
+      "deleteConfirmNo": "Cancel",
+      "toastUpdated": "User updated successfully."
+    },
+    "login": {
+      "title": "Admin Login",
+      "description": "Sign in with your corporate Microsoft account to access the CCN File Manager dashboard.",
+      "button": "Log in as administrator"
+    },
+    "dashboard": {
+      "title": "Admin Panel",
+      "users": "Users",
+      "users_desc": "Manage system users and permissions",
+      "countries": "Countries",
+      "countries_desc": "Available countries in the system",
+      "brands": "Brands",
+      "brands_desc": "Registered product brands",
+      "folders": "Folders",
+      "folders_desc": "Organize media files into folders",
+      "media": "Media Files",
+      "media_desc": "Upload and manage media content"
+    },
+    "brands": {
+      "noData": "No registered brands found.",
+      "title": "Brand Catalog",
+      "new": "New Brand",
+      "edit": "Edit Brand",
+      "deleteConfirmTitle": "Are you sure?",
+      "deleteConfirmText": "Do you want to delete the brand {{name}}?",
+      "deleteConfirmYes": "Yes, delete",
+      "deleteConfirmNo": "Cancel",
+      "deleteWarningFolders": "⚠️ This action will also delete all folders and files related to this brand.",
+      "confirmDeleteLabel": "I understand that this action will delete associated folders and files.",
+      "mustConfirmDelete": "You must confirm that you understand the consequences before deleting.",
+      "modal": {
+        "fileTooLarge": "The file exceeds the maximum allowed size of {{max}}MB.",
+        "name": "Name",
+        "logoUrl": "Logo",
+        "backgroundUrl": "Select a background",
+        "previewUrl": "Cover",
+        "countryIds": "Countries",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saving": "Saving...",
+        "selectFile": "Select image",
+        "imageSizeWarning": "The recommended size is 247x247px for logos and 430x510px for covers. They will be adjusted if exceeded."
+      },
+      "searchPlaceholder": "Search brand...",
+      "table": {
+        "id": "#",
+        "name": "Name",
+        "logoUrl": "Logo",
+        "coverUrl": "Cover",
+        "actions": "Actions"
+      }
+    },
+    "countries": {
+      "title": "Country Catalog",
+      "title1": "Countries",
+      "new": "New Country",
+      "edit": "Edit Country",
+      "deleteConfirmTitle": "Are you sure?",
+      "deleteConfirmText": "Do you want to delete the country {{name}}?",
+      "deleteConfirmYes": "Yes, delete",
+      "deleteConfirmNo": "Cancel",
+      "errors": {
+        "sort_direction": "Sort direction must be 'asc' or 'desc'.",
+        "list_error": "An error occurred while fetching countries. Please try again.",
+        "not_found": "Country not found.",
+        "exists": "A country with that name already exists.",
+        "create_error": "An error occurred while creating the country. Please try again.",
+        "update_error": "An error occurred while updating the country. Please try again.",
+        "delete_error": "An error occurred while deleting the country. Please try again."
+      },
+      "modal": {
+        "name": "Name",
+        "nameRequired": "Name is required",
+        "codeInvalid": "Code is not valid",
+        "codeRequired": "Code is required",
+        "code": "Code",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saving": "Saving..."
+      },
+      "searchPlaceholder": "Search country...",
+      "table": {
+        "id": "#",
+        "name": "Name",
+        "code": "Code",
+        "actions": "Actions"
+      }
+    }
+  },
+  "user": {
+    "brands": {
+      "title": "Brands"
+    }
+  }
+}

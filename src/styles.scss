@@ -1,0 +1,65 @@
+/* You can add global styles to this file, and also import other style files */
+
+
+/*Estilos con Tailwind*/
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import "@ng-select/ng-select/themes/default.theme.css";
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('./assets/fonts/Poppins-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('./assets/fonts/Poppins-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('./assets/fonts/Poppins-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+.swal2-confirm.custom {
+  background-color: #28a745; /* verde tipo Bootstrap */
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 5px;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: background-color 0.3s ease;
+  margin: 1px;
+}
+
+.swal2-confirm.custom:hover {
+  background-color: #218838;
+}
+
+.swal2-cancel.custom {
+  background-color: #a72828; /* verde tipo Bootstrap */
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 5px;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: background-color 0.3s ease;
+  margin: 1px;
+}
+
+.swal2-cancel.custom:hover {
+  background-color: #882121;
+}

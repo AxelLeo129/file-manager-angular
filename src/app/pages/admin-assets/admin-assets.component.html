@@ -1,0 +1,117 @@
+@if(isLoading) {
+<app-loader></app-loader>
+}
+
+<app-admin-nav></app-admin-nav>
+
+<section class="p-4 space-y-4">
+  <div class="flex justify-between items-center">
+    <h1 class="text-3xl font-bold">{{ 'admin.assets.title' | translate }}</h1>
+    <button class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded" (click)="openNew()">
+      {{ 'admin.assets.new' | translate }}
+    </button>
+  </div>
+
+  <app-shared-modal [visible]="showModal" [title]="modalTitle" (close)="showModal = false">
+    <form [formGroup]="form" (ngSubmit)="save()" class="space-y-4">
+      <div class="w-full relative">
+        <label class="block font-semibold mb-1">
+          {{ 'admin.assets.modal.folder' | translate }}
+        </label>
+        <input type="text" [value]="folderInputModal" (input)="onFolderModalInput($event)"
+          placeholder="{{ 'admin.assets.modal.selectFolder' | translate }}" class="w-full border rounded px-4 py-2" />
+
+        <ul *ngIf="folderSuggestionsModal.length"
+          class="absolute z-10 left-0 right-0 bg-white border rounded shadow mt-1 max-h-64 overflow-auto">
+          <li *ngFor="let folder of folderSuggestionsModal" (click)="selectFolderModal(folder)"
+            class="px-4 py-2 hover:bg-gray-200 cursor-pointer">
+            {{ folder.fullPath }}
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <label class="block font-semibold">{{ 'admin.assets.modal.file' | translate }}</label>
+        <input type="file" (change)="onFileChange($event)" class="w-full border px-4 py-2 rounded bg-white" />
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" class="bg-gray-300 px-4 py-2 rounded" (click)="showModal = false">
+          {{ 'admin.assets.modal.cancel' | translate }}
+        </button>
+        <button type="submit" [disabled]="isLoading" class="bg-green-600 text-white px-4 py-2 rounded">
+          {{ isLoading ? ('admin.assets.modal.saving' | translate) : ('admin.assets.modal.save' | translate) }}
+        </button>
+      </div>
+    </form>
+  </app-shared-modal>
+
+  <!-- Contenedor consistente para ambos inputs -->
+  <div class="flex flex-col md:flex-row md:space-x-4 mb-4">
+    <!-- Buscador archivo -->
+    <div class="w-full md:w-1/3">
+      <input type="text" [(ngModel)]="filtro" placeholder="Buscar archivo..." class="w-full border rounded px-4 py-2"
+        (ngModelChange)="getData()" />
+    </div>
+
+    <!-- Autocomplete folder -->
+    <div class="relative w-full md:w-1/3">
+      <input type="text" [(ngModel)]="folderInput" (ngModelChange)="searchFolders()" placeholder="Buscar carpeta..."
+        class="w-full border rounded px-4 py-2" />
+      @if(folderSuggestions.length) {
+      <ul class="absolute z-10 left-0 right-0 bg-white border rounded shadow mt-1 max-h-64 overflow-auto">
+        @for(folder of folderSuggestions; track folder) {
+        <li (click)="selectFolder(folder)" class="px-4 py-2 hover:bg-gray-200 cursor-pointer">
+          {{ folder.fullPath }}
+        </li>
+        }
+      </ul>
+      }
+    </div>
+  </div>
+
+  <!-- Tabla -->
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium">{{ 'admin.assets.table.id' | translate }}</th>
+          <th class="px-6 py-3 text-left text-xs font-medium">{{ 'admin.assets.table.fileName' | translate }}</th>
+          <th class="px-6 py-3 text-left text-xs font-medium">{{ 'admin.assets.table.folder' | translate }}</th>
+          <th class="px-6 py-3 text-left text-xs font-medium">{{ 'admin.assets.table.brand' | translate }}</th>
+          <th class="px-6 py-3 text-left text-xs font-medium">{{ 'admin.assets.table.uploadedAt' | translate }}</th>
+          <th class="px-6 py-3 text-center text-xs font-medium">{{ 'admin.assets.table.actions' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        @for(asset of assets; track asset) {
+        <tr>
+          <td class="px-6 py-4 text-sm">{{ asset.id }}</td>
+          <td class="px-6 py-4 text-sm">
+            <a (click)="downloadAsset(asset.id, asset.fileName)" target="_blank" class="text-blue-600 underline"
+              style="cursor: pointer;">
+              {{ asset.fileName }}
+            </a>
+          </td>
+          <td class="px-6 py-4 text-sm">{{ asset.folder }}</td>
+          <td class="px-6 py-4 text-sm">{{ asset.brand }}</td>
+          <td class="px-6 py-4 text-sm">{{ asset.uploadedAt | date: 'short' }}</td>
+          <td class="px-6 py-4 text-center text-sm">
+            <fa-icon class="mx-2 text-green-600 cursor-pointer" [icon]="faPencil" (click)="editAsset(asset)"></fa-icon>
+            <fa-icon class="mx-2 text-red-600 cursor-pointer" [icon]="faTrash" (click)="deleteAsset(asset)"></fa-icon>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Paginación -->
+  <div class="flex justify-start mt-4">
+    @for(page of totalPages; track page) {
+    <button class="px-3 py-1 mx-1 border rounded hover:bg-green-600 hover:text-white"
+      [ngClass]="{ 'bg-green-600 text-white': currentPage === page }" (click)="changePage(page)">
+      {{ page }}
+    </button>
+    }
+  </div>
+</section>

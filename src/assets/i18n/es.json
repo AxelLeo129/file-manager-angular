@@ -1,0 +1,273 @@
+{
+  "nav": {
+    "login": "Iniciar Sesión",
+    "login_admin": "Admin",
+    "login_user": "Usuario"
+  },
+  "general": {
+    "warning": "Advertencia",
+    "error": "Error",
+    "success": "Satisfactorio",
+    "confirmTitle": "¿Está seguro de realizar esta acción?",
+    "yes": "Sí",
+    "createSuccess": "Creación exitosa",
+    "updateSuccess": "Actualización exitosa",
+    "cancel": "Cancelar"
+  },
+  "roles": {
+    "user": "Usuario",
+    "admin": "Administrador"
+  },
+  "login": {
+    "title": "Iniciar Sesión",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "submit": "Ingresar",
+    "description": "Sistema para gestionar y descargar archivos multimedia de distintas marcas de forma segura.",
+    "recovery-password": "¿Olvidaste tu contraseña?",
+    "recovery-description": "Ingresa tu correo electrónico, te enviaremos un link de recuperación.",
+    "recovery-title": "Recuperar contraseña",
+    "recovery-botton": "Enviar",
+    "recovery-botton-sending": "Enviando",
+    "errors": {
+      "email_required": "El correo es obligatorio",
+      "email_invalid": "El formato del correo no es válido",
+      "password_required": "La contraseña es obligatoria",
+      "error_title": "Actualización fallida",
+      "email_not_found": "Correo no encontrado",
+      "invalid_password": "Contraseña inválida",
+      "deactivated_account": "Tu cuenta está desactivada, por favor contacta al soporte.",
+      "generic_error": "Las credenciales ingresadas son incorrectas."
+    }
+  },
+  "resetPassword": {
+    "title": "Restablecer contraseña",
+    "password": "Nueva contraseña",
+    "confirmPassword": "Confirmar nueva contraseña",
+    "submit": "Actualizar",
+    "alert_title": "Recuperación de contraseña",
+    "alert_text": "Se ha enviado un correo con un enlace para restablecer tu contraseña.",
+    "alert_title2": "Contraseña actualizada",
+    "alert_text2": "Ahora puedes iniciar sesión con tu nueva contraseña.",
+    "errors": {
+      "password_required": "La nueva contraseña es obligatoria",
+      "password_minlength": "La contraseña debe tener al menos 6 caracteres",
+      "confirm_password_required": "Confirmar contraseña es obligatorio",
+      "password_mismatch": "Las contraseñas no coinciden"
+    }
+  },
+  "admin": {
+    "assets": {
+      "title": "Archivos",
+      "new": "Subir archivo",
+      "deleteConfirmTitle": "¿Eliminar archivo?",
+      "deleteConfirmText": "¿Está seguro de que desea eliminar el archivo '{{name}}'?",
+      "deleteConfirmYes": "Sí, eliminar",
+      "deleteConfirmNo": "Cancelar",
+      "actions": {
+        "edit": "Editar",
+        "delete": "Eliminar"
+      },
+      "edit": "Editar archivo",
+      "modal": {
+        "file": "Archivo",
+        "selectFile": "Seleccionar archivo",
+        "remove": "Eliminar archivo",
+        "cancel": "Cancelar",
+        "save": "Guardar",
+        "saving": "Guardando..."
+      },
+      "table": {
+        "id": "ID",
+        "fileName": "Nombre del archivo",
+        "folder": "Carpeta",
+        "brand": "Marca",
+        "uploadedAt": "Subido el",
+        "actions": "Acciones"
+      }
+    },
+    "folders": {
+      "noData": "No hay carpetas ni archivos disponibles en esta vista.",
+      "title": "Carpetas",
+      "title1": " y Archivos Multimedia",
+      "new": "Nueva carpeta",
+      "edit": "Editar carpeta",
+      "modal": {
+        "name": "Nombre de la carpeta",
+        "replicateInAll": "Replicar estructura en todos los países seleccionados",
+        "brand": "Marca asociada",
+        "selectBrand": "Selecciona una marca",
+        "nameRequired": "El nombre es obligatorio.",
+        "brandRequired": "La marca es obligatoria.",
+        "cancel": "Cancelar",
+        "save": "Guardar",
+        "saving": "Guardando..."
+      },
+      "actions": {
+        "addSubfolder": "Agregar subfolder",
+        "rename": "Cambiar de nombre",
+        "delete": "Eliminar"
+      },
+      "deleteConfirmTitle": "¿Eliminar carpeta?",
+      "deleteConfirmText": "¿Está seguro de que desea eliminar la carpeta {{name}}?",
+      "deleteWarningSubfolders": "⚠️ Esta acción eliminará todas las subcarpetas y archivos contenidos en esta carpeta.",
+      "confirmDeleteLabel": "Entiendo que esta acción eliminará todo el contenido asociado.",
+      "mustConfirmDelete": "Debes confirmar que comprendes las consecuencias antes de eliminar.",
+      "deleteConfirmYes": "Sí, eliminar",
+      "deleteConfirmNo": "Cancelar",
+      "table": {
+        "id": "ID",
+        "name": "Nombre",
+        "brand": "Marca",
+        "actions": "Acciones"
+      }
+    },
+    "users": {
+      "title": "Usuarios",
+      "new": "Nuevo usuario",
+      "edit": "Editar usuario",
+      "filterCountry": "Selecciona un país",
+      "clearCountryFilter": "Limpiar filtro",
+      "activate": "Activar",
+      "deactivate": "Desactivar",
+      "searchPlaceholder": "Buscar usuario...",
+      "required": "Este campo es obligatorio.",
+      "invalidEmail": "Correo electrónico inválido.",
+      "adminCreationWarningTitle": "Creación restringida",
+      "adminCreationWarningText": "Si desea crear un usuario con rol de Administrador, por favor contacte al equipo de Soporte Técnico de Grupo CCN. Este tipo de usuarios solo puede ser creado a través de Entra ID de Microsoft.",
+      "createSuccessTitle": "Usuario creado exitosamente",
+      "createSuccessText": "El usuario fue creado y se generó una contraseña temporal. Por favor compártela de forma segura.",
+      "modal": {
+        "firstName": "Nombre",
+        "lastName": "Apellido",
+        "email": "Correo electrónico",
+        "role": "Rol",
+        "countries": "Países",
+        "isExternal": "¿Es externo?",
+        "cancel": "Cancelar",
+        "save": "Guardar",
+        "saving": "Guardando..."
+      },
+      "errors": {
+        "email_exists": "Ya existe un usuario con este correo electrónico.",
+        "role": "El rol 'User' no se encuentra configurado en el sistema.",
+        "generic_error": "Ocurrió un error al crear el usuario. Por favor, intenta nuevamente.",
+        "pagination_params": "Los parámetros de paginación no son válidos.",
+        "generic_list_error": "An error occurred while fetching users. Please try again.",
+        "invalid_id": "ID de usuario inválido.",
+        "not_found": "Usuario no encontrado.",
+        "update_error": "Ocurrió un error al actualizar el usuario. Por favor, intenta nuevamente.",
+        "delete_error": "Ocurrió un error al eliminar el usuario. Por favor, intenta nuevamente.",
+        "email_required": "El correo electrónico es obligatorio",
+        "email_not_found": "Correo electrónico no encontrado",
+        "email_send_error": "No se pudo enviar el correo electrónico",
+        "token": "Token inválido o expirado",
+        "reset_password_error": "Ocurrió un error inesperado al restablecer la contraseña."
+      },
+      "table": {
+        "name": "Nombre completo",
+        "email": "Correo electrónico",
+        "actions": "Acciones"
+      },
+      "deleteConfirmTitle": "¿Estás seguro?",
+      "deleteConfirmText": "¿Deseas eliminar al usuario {{name}}?",
+      "deleteConfirmYes": "Sí, eliminar",
+      "deleteConfirmNo": "Cancelar",
+      "toastUpdated": "Usuario actualizado correctamente."
+    },
+    "login": {
+      "title": "Inicio de Sesión de Administrador",
+      "description": "Inicia sesión con tu cuenta corporativa de Microsoft para acceder al panel administrativo de CCN File Manager.",
+      "button": "Iniciar sesión como administrador"
+    },
+    "dashboard": {
+      "title": "Panel de Administración",
+      "users": "Usuarios",
+      "users_desc": "Gestionar usuarios del sistema y permisos",
+      "countries": "Países",
+      "countries_desc": "Países disponibles en el sistema",
+      "brands": "Marcas",
+      "brands_desc": "Marcas de productos registradas",
+      "folders": "Carpetas",
+      "folders_desc": "Organizar archivos multimedia en carpetas",
+      "media": "Archivos multimedia",
+      "media_desc": "Subir y gestionar contenido multimedia"
+    },
+    "brands": {
+      "noData": "No se encontraron marcas registradas.",
+      "title": "Catálogo de marcas",
+      "new": "Nueva marca",
+      "edit": "Editar marca",
+      "deleteConfirmTitle": "¿Eliminar marca?",
+      "deleteConfirmText": "¿Está seguro de que desea eliminar la marca {{name}}?",
+      "deleteConfirmYes": "Sí, eliminar",
+      "deleteConfirmNo": "Cancelar",
+      "deleteWarningFolders": "⚠️ Esta acción eliminará también todas las carpetas y archivos relacionados con esta marca.",
+      "confirmDeleteLabel": "Entiendo que esta acción eliminará carpetas y archivos asociados.",
+      "mustConfirmDelete": "Debes confirmar que comprendes las consecuencias antes de eliminar.",
+      "modal": {
+        "fileTooLarge": "El archivo excede el tamaño máximo permitido de {{max}}MB.",
+        "name": "Nombre",
+        "logoUrl": "Logo",
+        "backgroundUrl": "Selecciona un fondo",
+        "previewUrl": "Portada",
+        "countryIds": "Países",
+        "cancel": "Cancelar",
+        "save": "Guardar",
+        "saving": "Guardando...",
+        "selectFile": "Seleccionar imagen",
+        "imageSizeWarning": "El tamaño recomendado es 247x247px para logos y 430x510px para covers. Se ajustarán si se exceden."
+      },
+      "searchPlaceholder": "Buscar marca...",
+      "table": {
+        "id": "#",
+        "name": "Nombre",
+        "logoUrl": "Logo",
+        "backgroundUrl": "Fondo",
+        "coverUrl": "Portada",
+        "actions": "Acciones"
+      }
+    },
+    "countries": {
+      "title": "Catálogo de países",
+      "title1": "Países",
+      "new": "Nuevo país",
+      "edit": "Editar país",
+      "deleteConfirmTitle": "¿Estás seguro?",
+      "deleteConfirmText": "¿Deseas eliminar el país {{name}}?",
+      "deleteConfirmYes": "Sí, eliminar",
+      "deleteConfirmNo": "Cancelar",
+      "errors": {
+        "sort_direction": "La dirección de ordenamiento debe ser 'asc' o 'desc'.",
+        "list_error": "Ocurrió un error al obtener los países. Por favor, intenta nuevamente.",
+        "not_found": "País no encontrado.",
+        "exists": "Ya existe un país con ese nombre.",
+        "create_error": "Ocurrió un error al crear el país. Por favor, intenta nuevamente.",
+        "update_error": "Ocurrió un error al actualizar el país. Por favor",
+        "delete_error": "Ocurrió un error al eliminar el país. Por favor, intenta nuevamente."
+      },
+      "modal": {
+        "name": "Nombre",
+        "code": "Código",
+        "codeInvalid": "Código no es válido",
+        "nameRequired": "Nombre es requerido",
+        "codeRequired": "Código es requerido",
+        "cancel": "Cancelar",
+        "save": "Guardar",
+        "saving": "Guardando..."
+      },
+      "searchPlaceholder": "Buscar país...",
+      "table": {
+        "id": "#",
+        "name": "Nombre",
+        "code": "Código",
+        "actions": "Acciones"
+      }
+    }
+  },
+  "user": {
+    "brands": {
+      "title": "Marcas"
+    }
+  }
+}

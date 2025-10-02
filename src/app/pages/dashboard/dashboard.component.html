@@ -1,0 +1,54 @@
+<app-admin-nav></app-admin-nav>
+
+<section class="p-4">
+  <div class="flex justify-center items-center mb-6 mt-5">
+    <h1 class="text-3xl font-bold font-poppins">{{ 'admin.dashboard.title' | translate }}</h1>
+  </div>
+
+  <div class="flex flex-col gap-3 max-w-3xl mx-auto">
+    <a routerLink="/admin/users"
+       class="flex items-center gap-4 p-4 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-100 transition">
+      <fa-icon [icon]="faUser" class="text-2xl text-green-600"></fa-icon>
+      <div class="flex flex-col">
+        <span class="font-semibold">{{ 'admin.dashboard.users' | translate }}</span>
+        <small class="text-gray-500">{{ 'admin.dashboard.users_desc' | translate }}</small>
+      </div>
+    </a>
+
+    <a routerLink="/admin/countries"
+       class="flex items-center gap-4 p-4 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-100 transition">
+      <fa-icon [icon]="faEarthAmericas" class="text-2xl text-green-600"></fa-icon>
+      <div class="flex flex-col">
+        <span class="font-semibold">{{ 'admin.dashboard.countries' | translate }}</span>
+        <small class="text-gray-500">{{ 'admin.dashboard.countries_desc' | translate }}</small>
+      </div>
+    </a>
+
+    <a routerLink="/admin/brands"
+       class="flex items-center gap-4 p-4 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-100 transition">
+      <fa-icon [icon]="faCopyright" class="text-2xl text-green-600"></fa-icon>
+      <div class="flex flex-col">
+        <span class="font-semibold">{{ 'admin.dashboard.brands' | translate }}</span>
+        <small class="text-gray-500">{{ 'admin.dashboard.brands_desc' | translate }}</small>
+      </div>
+    </a>
+
+    <!-- <a routerLink="/admin/folders"
+       class="flex items-center gap-4 p-4 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-100 transition">
+      <fa-icon [icon]="faFolderOpen" class="text-2xl text-green-600"></fa-icon>
+      <div class="flex flex-col">
+        <span class="font-semibold">{{ 'admin.dashboard.folders' | translate }}</span>
+        <small class="text-gray-500">{{ 'admin.dashboard.folders_desc' | translate }}</small>
+      </div>
+    </a>
+
+    <a routerLink="/admin/assets"
+       class="flex items-center gap-4 p-4 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-100 transition">
+      <fa-icon [icon]="faFileArrowUp" class="text-2xl text-green-600"></fa-icon>
+      <div class="flex flex-col">
+        <span class="font-semibold">{{ 'admin.dashboard.media' | translate }}</span>
+        <small class="text-gray-500">{{ 'admin.dashboard.media_desc' | translate }}</small>
+      </div>
+    </a> -->
+  </div>
+</section>
